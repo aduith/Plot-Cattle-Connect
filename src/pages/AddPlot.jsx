@@ -16,30 +16,45 @@ const AddPlot = ({ onAddPlot }) => {
   }
 
   return (
-    <div>
+    <div className="form-container">
       <h2>Add Your Plot</h2>
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Your Name"
-          value={owner}
-          onChange={(e) => setOwner(e.target.value)}
-          required
-        />
-        <input
-          type="text"
-          placeholder="Location"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          required
-        />
-        <input
-          type="text"
-          placeholder="Plot Size (e.g., 5 acres)"
-          value={size}
-          onChange={(e) => setSize(e.target.value)}
-          required
-        />
+        <div className="form-group">
+          <label htmlFor="owner">Your Name</label>
+          <input
+            id="owner"
+            type="text"
+            placeholder="Enter your name"
+            value={owner}
+            onChange={(e) => setOwner(e.target.value)}
+            required
+          />
+        </div>
+        
+        <div className="form-group">
+          <label htmlFor="location">Location</label>
+          <input
+            id="location"
+            type="text"
+            placeholder="Enter plot location"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            required
+          />
+        </div>
+        
+        <div className="form-group">
+          <label htmlFor="size">Plot Size</label>
+          <input
+            id="size"
+            type="text"
+            placeholder="e.g., 5 acres"
+            value={size}
+            onChange={(e) => setSize(e.target.value)}
+            required
+          />
+        </div>
+        
         <button type="submit">Submit Plot</button>
       </form>
     </div>

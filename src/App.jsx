@@ -7,7 +7,6 @@ import CattleOwners from './pages/CattleOwners'
 import AddPlot from './pages/AddPlot'
 import AddCattle from './components/AddCattle'
 
-
 const App = () => {
   const [plots, setPlots] = useState([
     { owner: "Anil", location: "Karnataka", size: "3 acres" },
@@ -28,16 +27,18 @@ const App = () => {
   }
 
   return (
-    <>
+    <div className="app-container">
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/plots" element={<PlotOwners />} />
-        <Route path="/cattles" element={<CattleOwners plots={plots} />} />
-        <Route path="/add-plot" element={<AddPlot onAddPlot={handleAddPlot} />} />
-        <Route path="/add-cattle" element={<AddCattle onAddCattle={handleAddCattle} />} />
-      </Routes>
-    </>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/plots" element={<PlotOwners cattles={cattles} />} />
+          <Route path="/cattles" element={<CattleOwners plots={plots} />} />
+          <Route path="/add-plot" element={<AddPlot onAddPlot={handleAddPlot} />} />
+          <Route path="/add-cattle" element={<AddCattle onAddCattle={handleAddCattle} />} />
+        </Routes>
+      </main>
+    </div>
   )
 }
 
